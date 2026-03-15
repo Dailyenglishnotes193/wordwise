@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    app:startDestination="@id/splash_id"
+    android:id="@+id/navigation">
+
+    <fragment
+        android:id="@+id/splash_id"
+        android:name="com.vocabulary.wordwise.splash.SplashFragment"
+        android:label="SplashFragment"
+        tools:layout="@layout/fragment_splash">
+        <action
+            android:id="@+id/splash_to_home"
+            app:destination="@+id/home_id"/>
+    </fragment>
+
+    <fragment
+        android:id="@+id/home_id"
+        android:name="com.vocabulary.wordwise.home.view.HomeFragment"
+        android:label="HomeFragment"
+        tools:layout="@layout/fragment_home"/>
+
+</navigation>
