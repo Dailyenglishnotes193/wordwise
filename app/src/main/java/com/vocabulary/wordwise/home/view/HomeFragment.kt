@@ -5,12 +5,24 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.core.view.isVisible
+import androidx.fragment.app.viewModels
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.transition.Visibility
 import com.vocabulary.wordwise.R
 import com.vocabulary.wordwise.databinding.FragmentHomeBinding
+import com.vocabulary.wordwise.home.network.WordOfTheDay
+import com.vocabulary.wordwise.home.viewmodel.HomeViewModel
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class HomeFragment : Fragment() {
 
     lateinit var binding: FragmentHomeBinding
+    private lateinit var adapter: CategoryListAdapter
+
+    private val viewModel : HomeViewModel by viewModels()
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
     }
@@ -21,5 +33,29 @@ class HomeFragment : Fragment() {
     ): View {
         binding = FragmentHomeBinding.inflate(inflater,container,false)
         return binding.root
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        binding.progressBar.isVisible = true
+        viewModel.loadData()
+
+        viewModel.data.observe(viewLifecycleOwner){
+            updateUI(it.wordOfTheDay)
+            binding.progressBar.isVisible = false
+            adapter = CategoryListAdapter(requireContext())
+            adapter.addData(it.categories)
+            binding.recyclerCategories.layoutManager = LinearLayoutManager(requireContext())
+            binding.recyclerCategories.adapter = adapter
+
+        }
+
+
+    }
+
+    private fun updateUI(data : WordOfTheDay){
+        binding.txtWord.text = data.word
+        binding.txtMeaning.text = data.meaning
     }
 }

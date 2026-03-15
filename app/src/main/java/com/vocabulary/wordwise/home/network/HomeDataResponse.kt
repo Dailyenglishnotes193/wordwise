@@ -2,7 +2,7 @@ package com.vocabulary.wordwise.home.network
 
 data class HomeDataResponse(
     val wordOfTheDay: WordOfTheDay,
-    val categories: List<Category>
+    val categories: ArrayList<Category>
 )
 
 

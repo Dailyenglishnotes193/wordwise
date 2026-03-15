@@ -12,7 +12,8 @@
         tools:layout="@layout/fragment_splash">
         <action
             android:id="@+id/splash_to_home"
-            app:destination="@+id/home_id"/>
+            app:destination="@+id/home_id"
+            app:popUpToInclusive="true"/>
     </fragment>
 
     <fragment
