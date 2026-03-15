@@ -7,6 +7,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.core.view.isVisible
 import androidx.fragment.app.viewModels
+import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.transition.Visibility
 import com.vocabulary.wordwise.R
@@ -22,11 +23,7 @@ class HomeFragment : Fragment() {
     private lateinit var adapter: CategoryListAdapter
 
     private val viewModel : HomeViewModel by viewModels()
-
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-    }
-
+    lateinit var word : WordOfTheDay
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
@@ -43,12 +40,23 @@ class HomeFragment : Fragment() {
 
         viewModel.data.observe(viewLifecycleOwner){
             updateUI(it.wordOfTheDay)
+            word = it.wordOfTheDay
             binding.progressBar.isVisible = false
             adapter = CategoryListAdapter(requireContext())
             adapter.addData(it.categories)
             binding.recyclerCategories.layoutManager = LinearLayoutManager(requireContext())
             binding.recyclerCategories.adapter = adapter
 
+        }
+
+        binding.btnExample.setOnClickListener {
+            val bundle = Bundle()
+            bundle.putString(WordDetailFragment.WORD_TITLE,word.word)
+            bundle.putString(WordDetailFragment.WORD_MEANING,word.meaning)
+            bundle.putString(WordDetailFragment.WORD_EXAMPLE,word.example)
+            bundle.putString(WordDetailFragment.WORD_IMAGE,word.image)
+
+            findNavController().navigate(R.id.action_home_to_word_detail,bundle)
         }
 
 
