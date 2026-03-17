@@ -9,7 +9,6 @@ import androidx.core.view.isVisible
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.transition.Visibility
 import com.vocabulary.wordwise.R
 import com.vocabulary.wordwise.databinding.FragmentHomeBinding
 import com.vocabulary.wordwise.home.network.WordOfTheDay
