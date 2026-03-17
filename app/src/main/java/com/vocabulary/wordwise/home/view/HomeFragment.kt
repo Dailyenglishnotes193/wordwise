@@ -17,7 +17,7 @@ import com.vocabulary.wordwise.home.viewmodel.HomeViewModel
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
-class HomeFragment : Fragment() {
+class HomeFragment : Fragment() , ItemClickListener {
 
     lateinit var binding: FragmentHomeBinding
     private lateinit var adapter: CategoryListAdapter
@@ -44,6 +44,7 @@ class HomeFragment : Fragment() {
             binding.progressBar.isVisible = false
             adapter = CategoryListAdapter(requireContext())
             adapter.addData(it.categories)
+            adapter.setItemClickListener(this)
             binding.recyclerCategories.layoutManager = LinearLayoutManager(requireContext())
             binding.recyclerCategories.adapter = adapter
 
@@ -65,5 +66,9 @@ class HomeFragment : Fragment() {
     private fun updateUI(data : WordOfTheDay){
         binding.txtWord.text = data.word
         binding.txtMeaning.text = data.meaning
+    }
+
+    override fun onItemClick(position: Int) {
+        findNavController().navigate(R.id.action_home_to_title_list)
     }
 }

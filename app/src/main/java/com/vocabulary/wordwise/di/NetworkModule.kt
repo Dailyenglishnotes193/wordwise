@@ -1,6 +1,7 @@
 package com.vocabulary.wordwise.di
 
 import com.vocabulary.wordwise.home.network.HomeApiService
+import com.vocabulary.wordwise.titlelist.network.TitleListApiService
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -25,9 +26,17 @@ object NetworkModule {
 
     @Provides
     @Singleton
-    fun provideApiService(retrofit: Retrofit): HomeApiService {
+    fun provideHomeApiService(retrofit: Retrofit): HomeApiService {
 
         return retrofit.create(HomeApiService::class.java)
+
+    }
+
+    @Provides
+    @Singleton
+    fun provideTitleListApiService(retrofit: Retrofit): TitleListApiService {
+
+        return retrofit.create(TitleListApiService::class.java)
 
     }
 }

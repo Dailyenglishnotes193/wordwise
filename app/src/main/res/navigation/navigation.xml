@@ -24,6 +24,10 @@
         <action
             android:id="@+id/action_home_to_word_detail"
             app:destination="@+id/word_detail_id"/>
+
+        <action
+            android:id="@+id/action_home_to_title_list"
+            app:destination="@+id/title_list_id"/>
     </fragment>
 
     <fragment
@@ -31,5 +35,11 @@
         android:name="com.vocabulary.wordwise.home.view.WordDetailFragment"
         android:label="WordDetailFragment"
         tools:layout="@layout/fragment_word_detail"/>
+
+    <fragment
+        android:id="@+id/title_list_id"
+        android:name="com.vocabulary.wordwise.titlelist.view.TitleListFragment"
+        android:label="TitleListFragment"
+        tools:layout="@layout/fragment_title_list"/>
 
 </navigation>

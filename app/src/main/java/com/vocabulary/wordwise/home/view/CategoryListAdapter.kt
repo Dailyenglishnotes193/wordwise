@@ -1,7 +1,6 @@
 package com.vocabulary.wordwise.home.view
 
 import android.content.Context
-import android.graphics.Paint
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
@@ -12,6 +11,8 @@ import com.vocabulary.wordwise.home.network.Category
 class CategoryListAdapter(val context: Context) : RecyclerView.Adapter<CategoryListAdapter.CategoryListViewHolder>() {
 
     var list = ArrayList<Category>()
+
+    private lateinit var itemClickListener: ItemClickListener
 
     override fun onCreateViewHolder(
         parent: ViewGroup,
@@ -43,10 +44,16 @@ class CategoryListAdapter(val context: Context) : RecyclerView.Adapter<CategoryL
                 .load(item.image)
                 .into(itemBinding.imgCategory)
 
+            itemBinding.root.setOnClickListener { itemClickListener.onItemClick(1) }
+
         }
     }
 
     fun addData(data : List<Category>){
         list.addAll(data)
+    }
+
+    fun setItemClickListener(itemClickListener: ItemClickListener) {
+        this.itemClickListener = itemClickListener
     }
 }
