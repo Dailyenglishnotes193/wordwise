@@ -40,6 +40,11 @@
         android:id="@+id/title_list_id"
         android:name="com.vocabulary.wordwise.titlelist.view.TitleListFragment"
         android:label="TitleListFragment"
-        tools:layout="@layout/fragment_title_list"/>
+        tools:layout="@layout/fragment_title_list">
+
+        <action
+            android:id="@+id/action_title_to_detail"
+            app:destination="@+id/word_detail_id"/>
+    </fragment>
 
 </navigation>

@@ -11,8 +11,10 @@ import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.vocabulary.wordwise.R
 import com.vocabulary.wordwise.databinding.FragmentHomeBinding
+import com.vocabulary.wordwise.home.network.Category
 import com.vocabulary.wordwise.home.network.WordOfTheDay
 import com.vocabulary.wordwise.home.viewmodel.HomeViewModel
+import com.vocabulary.wordwise.titlelist.view.TitleListFragment
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
@@ -67,7 +69,10 @@ class HomeFragment : Fragment() , ItemClickListener {
         binding.txtMeaning.text = data.meaning
     }
 
-    override fun onItemClick(position: Int) {
-        findNavController().navigate(R.id.action_home_to_title_list)
+    override fun onItemClick(item: Category) {
+        val bundle = Bundle()
+        bundle.putInt(TitleListFragment.ITEM_ID,item.id)
+        bundle.putString(TitleListFragment.TITLE, item.title)
+        findNavController().navigate(R.id.action_home_to_title_list,bundle)
     }
 }

@@ -5,12 +5,14 @@ import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.vocabulary.wordwise.databinding.ItemListBinding
-import com.vocabulary.wordwise.titlelist.network.Idiom
+import com.vocabulary.wordwise.titlelist.network.WordData
 
 class TitleListAdapter(val context: Context) :
     RecyclerView.Adapter<TitleListAdapter.TitleListViewHolder>(){
 
-    var list = ArrayList<Idiom>()
+        private lateinit var clickListener: TitleClickListener
+
+    var list = ArrayList<WordData>()
     override fun onCreateViewHolder(
         parent: ViewGroup,
         viewType: Int
@@ -37,10 +39,16 @@ class TitleListAdapter(val context: Context) :
         fun bindView(position: Int) {
             val item = list[position]
             itemBinding.txtTitle.text = item.title
+
+            itemBinding.root.setOnClickListener { clickListener.onItemClick(item) }
         }
     }
 
-    fun addData(data : List<Idiom>){
+    fun addData(data : List<WordData>){
         list.addAll(data)
+    }
+
+    fun setItemClickListener(clickListener : TitleClickListener){
+        this.clickListener = clickListener
     }
 }

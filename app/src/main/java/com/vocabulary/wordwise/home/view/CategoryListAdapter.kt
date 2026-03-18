@@ -44,7 +44,7 @@ class CategoryListAdapter(val context: Context) : RecyclerView.Adapter<CategoryL
                 .load(item.image)
                 .into(itemBinding.imgCategory)
 
-            itemBinding.root.setOnClickListener { itemClickListener.onItemClick(1) }
+            itemBinding.root.setOnClickListener { itemClickListener.onItemClick(item) }
 
         }
     }
