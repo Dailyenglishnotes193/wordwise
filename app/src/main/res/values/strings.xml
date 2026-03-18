@@ -1,6 +1,8 @@
 <resources>
     <string name="app_name">WordWise</string>
     <string name="CONTENT_DESCRIPTION">Content Description</string>
+    <string name="MEANING">Meaning</string>
+    <string name="EXAMPLE">Example</string>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
 </resources>
