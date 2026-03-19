@@ -73,6 +73,13 @@ class HomeFragment : Fragment() , ItemClickListener {
         val bundle = Bundle()
         bundle.putInt(TitleListFragment.ITEM_ID,item.id)
         bundle.putString(TitleListFragment.TITLE, item.title)
-        findNavController().navigate(R.id.action_home_to_title_list,bundle)
+        when(item.id){
+            5,6 -> {
+                findNavController().navigate(R.id.action_home_to_one_word,bundle)
+            }
+            else -> {
+                findNavController().navigate(R.id.action_home_to_title_list,bundle)
+            }
+        }
     }
 }

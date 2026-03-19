@@ -28,6 +28,10 @@
         <action
             android:id="@+id/action_home_to_title_list"
             app:destination="@+id/title_list_id"/>
+
+        <action
+            android:id="@+id/action_home_to_one_word"
+            app:destination="@+id/one_word_id"/>
     </fragment>
 
     <fragment
@@ -46,5 +50,11 @@
             android:id="@+id/action_title_to_detail"
             app:destination="@+id/word_detail_id"/>
     </fragment>
+
+    <fragment
+        android:id="@+id/one_word_id"
+        android:name="com.vocabulary.wordwise.oneword.view.OneWordFragment"
+        android:label="OneWordFragment"
+        tools:layout="@layout/fragment_one_word"/>
 
 </navigation>

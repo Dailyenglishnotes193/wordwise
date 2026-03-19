@@ -12,4 +12,7 @@ interface TitleListApiService {
 
     @GET("Dailyenglishnotes193/vocabulary-data/main/json/advanced.json")
     suspend fun getAdvancedData() : AdvancedResponseData
+
+    @GET("Dailyenglishnotes193/vocabulary-data/main/json/alphabet.json")
+    suspend fun getAlphabetData() : AlphabetResponseData
 }

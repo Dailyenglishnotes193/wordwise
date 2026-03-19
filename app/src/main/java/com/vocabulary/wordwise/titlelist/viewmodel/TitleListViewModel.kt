@@ -6,6 +6,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.vocabulary.wordwise.titlelist.data.TitleListRepository
 import com.vocabulary.wordwise.titlelist.network.AdvancedResponseData
+import com.vocabulary.wordwise.titlelist.network.AlphabetResponseData
 import com.vocabulary.wordwise.titlelist.network.CorporateResponseData
 import com.vocabulary.wordwise.titlelist.network.IdiomResponseData
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -23,6 +24,9 @@ class TitleListViewModel @Inject constructor(
     private val _corporateData = MutableLiveData<CorporateResponseData>()
     val corporateData: LiveData<CorporateResponseData> = _corporateData
 
+    private val _alphabetData = MutableLiveData<AlphabetResponseData>()
+    val alphabetData: LiveData<AlphabetResponseData> = _alphabetData
+
     private val _advancedData = MutableLiveData<AdvancedResponseData>()
     val advancedData: LiveData<AdvancedResponseData> = _advancedData
 
@@ -30,6 +34,7 @@ class TitleListViewModel @Inject constructor(
         when(itemId) {
             2 -> loadCorporateData()
             3 -> loadIdiomData()
+            4 -> loadAlphabetData()
             7 -> loadAdvancedData()
         }
     }
@@ -61,6 +66,17 @@ class TitleListViewModel @Inject constructor(
             try {
                 val data = repository.getAdvancedData()
                 _advancedData.postValue(data)
+            } catch (e: Exception) {
+                e.printStackTrace()
+            }
+        }
+    }
+
+    fun loadAlphabetData() {
+        viewModelScope.launch {
+            try {
+                val data = repository.getAlphabetData()
+                _alphabetData.postValue(data)
             } catch (e: Exception) {
                 e.printStackTrace()
             }

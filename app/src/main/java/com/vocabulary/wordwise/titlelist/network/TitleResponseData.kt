@@ -12,6 +12,10 @@ data class AdvancedResponseData(
     val advanced : ArrayList<WordData>
 )
 
+data class AlphabetResponseData(
+    val alphabet : ArrayList<WordData>
+)
+
 data class WordData(
     val id : Int,
     val title: String,
