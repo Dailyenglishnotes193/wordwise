@@ -5,7 +5,6 @@ import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.vocabulary.wordwise.databinding.ItemOneWordBinding
 import com.vocabulary.wordwise.oneword.network.OneWordData
-import com.vocabulary.wordwise.titlelist.network.WordData
 
 class OneWordAdapter :RecyclerView.Adapter<OneWordAdapter.OneWordViewHolder>() {
 
