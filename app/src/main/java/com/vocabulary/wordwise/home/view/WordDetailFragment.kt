@@ -7,7 +7,6 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.navigation.fragment.findNavController
 import com.bumptech.glide.Glide
-import com.vocabulary.wordwise.R
 import com.vocabulary.wordwise.databinding.FragmentWordDetailBinding
 import com.vocabulary.wordwise.sharecard.ShareCardGenerator
 import com.vocabulary.wordwise.sharecard.ShareCardGenerator.copyToClipboard
