@@ -7,6 +7,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.core.view.isVisible
 import androidx.fragment.app.viewModels
+import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.vocabulary.wordwise.databinding.FragmentOneWordBinding
 import com.vocabulary.wordwise.oneword.viewmodel.OneWordViewModel
@@ -39,6 +40,9 @@ class OneWordFragment : Fragment() {
 
         itemId = arguments?.getInt(ITEM_ID) ?: 0
         title = arguments?.getString(TITLE) ?: ""
+
+        binding.toolbar.title = title
+        binding.toolbar.setNavigationOnClickListener { findNavController().popBackStack() }
 
         binding.progressBar.isVisible = true
         viewModel.loadData(itemId)

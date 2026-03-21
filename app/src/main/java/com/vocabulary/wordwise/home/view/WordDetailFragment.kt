@@ -5,9 +5,11 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.navigation.fragment.findNavController
 import com.bumptech.glide.Glide
-import com.vocabulary.wordwise.R
 import com.vocabulary.wordwise.databinding.FragmentWordDetailBinding
+import com.vocabulary.wordwise.sharecard.ShareCardGenerator
+import com.vocabulary.wordwise.sharecard.ShareCardGenerator.copyToClipboard
 
 class WordDetailFragment : Fragment() {
 
@@ -21,7 +23,7 @@ class WordDetailFragment : Fragment() {
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        binding = FragmentWordDetailBinding.inflate(inflater,container,false)
+        binding = FragmentWordDetailBinding.inflate(inflater, container, false)
         return binding.root
     }
 
@@ -39,6 +41,36 @@ class WordDetailFragment : Fragment() {
         Glide.with(requireContext())
             .load(image)
             .into(binding.wordImage)
+
+        binding.toolbar.setNavigationOnClickListener { findNavController().popBackStack() }
+
+        binding.shareButton.setOnClickListener {
+            val bitmap = ShareCardGenerator.generateBitmap(
+                requireContext(),
+                word = title,
+                meaning = meaning,
+                example = example
+            )
+            val uri = ShareCardGenerator.saveBitmap(requireContext(), bitmap)
+            ShareCardGenerator.shareAnywhere(requireContext(), uri)
+        }
+
+        binding.copyButton.setOnClickListener {
+            val textToCopy = """
+        $title
+
+        Meaning:
+        $meaning
+
+        Example:
+        $example
+
+        — WordWise
+    """.trimIndent()
+            copyToClipboard(requireContext(), textToCopy)
+        }
+
+
     }
 
     companion object {

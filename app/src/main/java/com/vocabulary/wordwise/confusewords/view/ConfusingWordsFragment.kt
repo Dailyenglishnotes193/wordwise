@@ -6,7 +6,9 @@ import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.vocabulary.wordwise.R
 import com.vocabulary.wordwise.confusewords.network.WordItem
 import com.vocabulary.wordwise.databinding.FragmentConfusingWordsBinding
 import dagger.hilt.android.AndroidEntryPoint
@@ -39,10 +41,14 @@ class ConfusingWordsFragment : Fragment() {
             arguments?.getParcelableArrayList("word_list")
         }
 
+        binding.toolbar.title = getString(R.string.CONFUSING_WORDS)
+
         adapter = ConfusingWordsAdapter()
         adapter.addData(wordList)
         binding.recyclerConfusing.layoutManager = LinearLayoutManager(requireContext())
         binding.recyclerConfusing.adapter = adapter
+
+        binding.toolbar.setNavigationOnClickListener { findNavController().popBackStack() }
     }
 
     companion object {
