@@ -1,13 +1,12 @@
 package com.vocabulary.wordwise.titlelist.view
 
-import android.content.Context
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.vocabulary.wordwise.databinding.ItemListBinding
 import com.vocabulary.wordwise.titlelist.network.WordData
 
-class TitleListAdapter(val context: Context) :
+class TitleListAdapter :
     RecyclerView.Adapter<TitleListAdapter.TitleListViewHolder>(){
 
         private lateinit var clickListener: TitleClickListener

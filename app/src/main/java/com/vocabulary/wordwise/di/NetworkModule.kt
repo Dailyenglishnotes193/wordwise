@@ -1,6 +1,8 @@
 package com.vocabulary.wordwise.di
 
+import com.vocabulary.wordwise.confusewords.network.ConfusingWordsApiService
 import com.vocabulary.wordwise.home.network.HomeApiService
+import com.vocabulary.wordwise.oneword.network.OneWordApiService
 import com.vocabulary.wordwise.titlelist.network.TitleListApiService
 import dagger.Module
 import dagger.Provides
@@ -37,6 +39,22 @@ object NetworkModule {
     fun provideTitleListApiService(retrofit: Retrofit): TitleListApiService {
 
         return retrofit.create(TitleListApiService::class.java)
+
+    }
+
+    @Provides
+    @Singleton
+    fun provideOneWordApiService(retrofit: Retrofit): OneWordApiService {
+
+        return retrofit.create(OneWordApiService::class.java)
+
+    }
+
+    @Provides
+    @Singleton
+    fun provideConfusingWordsApiService(retrofit: Retrofit): ConfusingWordsApiService {
+
+        return retrofit.create(ConfusingWordsApiService::class.java)
 
     }
 }

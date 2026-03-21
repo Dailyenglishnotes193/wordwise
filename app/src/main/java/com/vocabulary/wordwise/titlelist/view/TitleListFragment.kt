@@ -42,6 +42,10 @@ class TitleListFragment : Fragment(), TitleClickListener {
         title = arguments?.getString(TITLE) ?: ""
         binding.toolbar.title = title
         binding.progressBar.isVisible = true
+
+        binding.toolbar.setNavigationOnClickListener {
+            findNavController().popBackStack()
+        }
         viewModel.loadTitleData(itemId)
 
         viewModel.idiomData.observe(viewLifecycleOwner){
@@ -58,12 +62,17 @@ class TitleListFragment : Fragment(), TitleClickListener {
             updateAdapter()
             adapter.addData(it.advanced)
         }
+
+        viewModel.alphabetData.observe(viewLifecycleOwner){
+            updateAdapter()
+            adapter.addData(it.alphabet)
+        }
     }
 
     private fun updateAdapter(){
         binding.progressBar.isVisible = false
 
-        adapter = TitleListAdapter(requireContext())
+        adapter = TitleListAdapter()
         adapter.setItemClickListener(this)
         binding.recyclerViewList.layoutManager = LinearLayoutManager(requireContext())
         binding.recyclerViewList.adapter = adapter
