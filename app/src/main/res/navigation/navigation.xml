@@ -13,6 +13,7 @@
         <action
             android:id="@+id/splash_to_home"
             app:destination="@+id/home_id"
+            app:popUpTo="@id/splash_id"
             app:popUpToInclusive="true"/>
     </fragment>
 

@@ -56,6 +56,8 @@ class ConfusingWordsTitleFragment : Fragment(), ItemClickListener {
             binding.recyclerConfusing.adapter = adapter
         }
 
+        binding.toolbar.setNavigationOnClickListener { findNavController().popBackStack() }
+
     }
 
     override fun onItemClick(data: ArrayList<WordItem>) {
