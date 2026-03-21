@@ -32,6 +32,10 @@
         <action
             android:id="@+id/action_home_to_one_word"
             app:destination="@+id/one_word_id"/>
+
+        <action
+            android:id="@+id/action_home_confusing_title"
+            app:destination="@+id/confusing_title_id"/>
     </fragment>
 
     <fragment
@@ -56,5 +60,21 @@
         android:name="com.vocabulary.wordwise.oneword.view.OneWordFragment"
         android:label="OneWordFragment"
         tools:layout="@layout/fragment_one_word"/>
+
+    <fragment
+        android:id="@+id/confusing_title_id"
+        android:name="com.vocabulary.wordwise.confusewords.view.ConfusingWordsTitleFragment"
+        android:label="ConfusingWordsTitleFragment"
+        tools:layout="@layout/fragment_confusing_words_title">
+        <action
+            android:id="@+id/action_confusing_title_to_data"
+            app:destination="@+id/confusing_data_id"/>
+    </fragment>
+
+    <fragment
+        android:id="@+id/confusing_data_id"
+        android:name="com.vocabulary.wordwise.confusewords.view.ConfusingWordsFragment"
+        android:label="ConfusingWordsFragment"
+        tools:layout="@layout/fragment_confusing_words"/>
 
 </navigation>

@@ -74,6 +74,7 @@ class HomeFragment : Fragment() , ItemClickListener {
         bundle.putInt(TitleListFragment.ITEM_ID,item.id)
         bundle.putString(TitleListFragment.TITLE, item.title)
         when(item.id){
+            1 -> { findNavController().navigate(R.id.action_home_confusing_title,bundle) }
             5,6 -> {
                 findNavController().navigate(R.id.action_home_to_one_word,bundle)
             }
