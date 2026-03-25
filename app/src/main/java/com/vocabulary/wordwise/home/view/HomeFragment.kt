@@ -9,6 +9,7 @@ import androidx.core.view.isVisible
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.google.android.gms.ads.AdRequest
 import com.vocabulary.wordwise.R
 import com.vocabulary.wordwise.databinding.FragmentHomeBinding
 import com.vocabulary.wordwise.home.network.Category
@@ -35,6 +36,9 @@ class HomeFragment : Fragment() , ItemClickListener {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
+        val adRequest = AdRequest.Builder().build()
+        binding.adView.loadAd(adRequest)
 
         binding.progressBar.isVisible = true
         viewModel.loadData()

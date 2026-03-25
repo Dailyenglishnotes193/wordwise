@@ -9,6 +9,7 @@ import androidx.core.view.isVisible
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.google.android.gms.ads.AdRequest
 import com.vocabulary.wordwise.confusewords.network.WordItem
 import com.vocabulary.wordwise.confusewords.viewmodel.ConfusingWordsViewModel
 import com.vocabulary.wordwise.databinding.FragmentConfusingWordsTitleBinding
@@ -43,6 +44,9 @@ class ConfusingWordsTitleFragment : Fragment(), ItemClickListener {
         title = arguments?.getString(TITLE) ?: ""
 
         binding.toolbar.title = title
+
+        val adRequest = AdRequest.Builder().build()
+        binding.adView.loadAd(adRequest)
 
         binding.progressBar.isVisible = true
         viewModel.loadConfusingData()

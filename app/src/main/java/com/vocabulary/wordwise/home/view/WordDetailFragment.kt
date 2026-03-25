@@ -7,6 +7,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.navigation.fragment.findNavController
 import com.bumptech.glide.Glide
+import com.google.android.gms.ads.AdRequest
 import com.vocabulary.wordwise.databinding.FragmentWordDetailBinding
 import com.vocabulary.wordwise.sharecard.ShareCardGenerator
 import com.vocabulary.wordwise.sharecard.ShareCardGenerator.copyToClipboard
@@ -29,6 +30,10 @@ class WordDetailFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
+        val adRequest = AdRequest.Builder().build()
+        binding.adView.loadAd(adRequest)
+        
         title = arguments?.getString(WORD_TITLE) ?: ""
         meaning = arguments?.getString(WORD_MEANING) ?: ""
         example = arguments?.getString(WORD_EXAMPLE) ?: ""

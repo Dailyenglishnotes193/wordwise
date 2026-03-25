@@ -9,6 +9,7 @@ import androidx.core.view.isVisible
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.google.android.gms.ads.AdRequest
 import com.vocabulary.wordwise.databinding.FragmentOneWordBinding
 import com.vocabulary.wordwise.oneword.viewmodel.OneWordViewModel
 import com.vocabulary.wordwise.titlelist.view.TitleListFragment.Companion.ITEM_ID
@@ -37,6 +38,9 @@ class OneWordFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
+        val adRequest = AdRequest.Builder().build()
+        binding.adView.loadAd(adRequest)
 
         itemId = arguments?.getInt(ITEM_ID) ?: 0
         title = arguments?.getString(TITLE) ?: ""

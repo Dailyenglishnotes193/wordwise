@@ -8,6 +8,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.google.android.gms.ads.AdRequest
 import com.vocabulary.wordwise.R
 import com.vocabulary.wordwise.confusewords.network.WordItem
 import com.vocabulary.wordwise.databinding.FragmentConfusingWordsBinding
@@ -40,6 +41,11 @@ class ConfusingWordsFragment : Fragment() {
             @Suppress("DEPRECATION")
             arguments?.getParcelableArrayList("word_list")
         }
+
+        binding.toolbar.title = getString(R.string.CONFUSING_WORDS)
+
+        val adRequest = AdRequest.Builder().build()
+        binding.adView.loadAd(adRequest)
 
         binding.toolbar.title = getString(R.string.CONFUSING_WORDS)
 

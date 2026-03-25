@@ -9,6 +9,7 @@ import androidx.core.view.isVisible
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.google.android.gms.ads.AdRequest
 import com.vocabulary.wordwise.databinding.FragmentTitleListBinding
 import com.vocabulary.wordwise.home.view.WordDetailFragment
 import com.vocabulary.wordwise.titlelist.network.WordData
@@ -37,6 +38,9 @@ class TitleListFragment : Fragment(), TitleClickListener {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
+        val adRequest = AdRequest.Builder().build()
+        binding.adView.loadAd(adRequest)
 
         itemId = arguments?.getInt(ITEM_ID) ?: 0
         title = arguments?.getString(TITLE) ?: ""
